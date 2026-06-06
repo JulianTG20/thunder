@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Producto | Thunder</title>
+<meta name="description" id="metaDesc" content="Ropa deportiva Thunder de alto rendimiento. Compra online con envío a toda Colombia y cambios sin costo.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="product">
+<meta property="og:site_name" content="Thunder">
+<meta property="og:image" content="https://thunder.com.co/assets/logos/thunder-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<div class="topbar" aria-hidden="true"><div class="ticker">
+  <span class="ticker__item">Envío gratis desde $150.000</span><span class="ticker__item">Cambios sin costo en 30 días</span>
+  <span class="ticker__item">Paga con PSE · Nequi · Tarjeta</span><span class="ticker__item">Diseñado en Bogotá</span>
+  <span class="ticker__item">Envío gratis desde $150.000</span><span class="ticker__item">Cambios sin costo en 30 días</span>
+  <span class="ticker__item">Paga con PSE · Nequi · Tarjeta</span><span class="ticker__item">Diseñado en Bogotá</span>
+</div></div>
+
+<header class="header"><div class="container nav">
+  <a href="index.html" class="brand" aria-label="Thunder inicio"><img src="assets/logos/thunder-bolt-white.svg" alt="Logo Thunder"> THUNDER</a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="tienda.html">Tienda</a><a href="tienda.html?cat=camisetas">Camisetas</a><a href="tienda.html?cat=leggings">Leggings</a>
+    <a href="tienda.html?cat=hoodies">Hoodies</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a>
+  </nav>
+  <div class="nav__actions">
+    <a href="tienda.html" class="icon-btn" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
+    <button class="icon-btn js-cart-open" aria-label="Abrir carrito"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-count">0</span></button>
+    <button class="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil">
+  <a href="tienda.html">Tienda</a><a href="tienda.html?cat=camisetas">Camisetas</a><a href="tienda.html?cat=leggings">Leggings</a>
+  <a href="tienda.html?cat=hoodies">Hoodies</a><a href="tienda.html?cat=accesorios">Accesorios</a>
+  <a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a>
+  <div class="mn-meta">hola@thunder.com.co · Bogotá, Colombia</div>
+</nav>
+
+<main id="main">
+<div class="container">
+  <nav class="crumbs" aria-label="Ruta">
+    <a href="index.html">Inicio</a><span>/</span><a href="tienda.html">Tienda</a><span>/</span>
+    <a id="crumbCat" href="tienda.html">Categoría</a><span>/</span><span id="crumbName" style="color:var(--paper)">Producto</span>
+  </nav>
+
+  <section class="pdp" style="padding-bottom:clamp(3rem,6vw,5rem)">
+    <div class="pdp__gallery">
+      <div class="pdp__thumbs" id="pdpThumbs"></div>
+      <div class="pdp__main" id="pdpMain"></div>
+    </div>
+    <div class="pdp__info">
+      <p class="eyebrow" id="pCatLabel">Categoría</p>
+      <h1 class="pdp__title" id="pTitle">Producto</h1>
+      <div class="pdp__rating" id="pRating"></div>
+      <div class="pdp__price" id="pPrice"></div>
+      <p class="pdp__desc" id="pDesc"></p>
+
+      <div class="opt-block">
+        <div class="opt-block__label"><span>Color: <b id="pColorLabel" style="font-weight:600"></b></span></div>
+        <div class="colors" id="pColors"></div>
+      </div>
+      <div class="opt-block">
+        <div class="opt-block__label"><span>Talla</span><a href="contacto.html#tallas">Guía de tallas</a></div>
+        <div class="sizes" id="pSizes"></div>
+      </div>
+
+      <div class="pdp__actions">
+        <div class="qty" id="pQtyBox"><button data-d="-1" aria-label="Restar">−</button><span id="pQty">1</span><button data-d="1" aria-label="Sumar">+</button></div>
+        <button class="btn btn--solid" id="pAdd" style="flex:1"><span>Añadir al carrito</span></button>
+      </div>
+      <button class="btn btn--ghost btn--block" id="pBuy"><span>Comprar ahora</span></button>
+
+      <div class="pdp__features">
+        <div class="pdp__feature"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><div><b>Envío gratis</b> desde $150.000 a todo Colombia. Despacho en 24h.</div></div>
+        <div class="pdp__feature"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg><div><b>Cambios sin costo</b> dentro de los primeros 30 días.</div></div>
+        <div class="pdp__feature"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><div><b>Pago seguro</b> con tarjeta, PSE, Nequi o contra entrega.</div></div>
+      </div>
+
+      <div class="accordion">
+        <div class="acc-item"><button class="acc-head" aria-expanded="false">Detalles del producto <span class="pm"></span></button>
+          <div class="acc-body"><p>Confección de alta durabilidad con acabados premium. Etiqueta interna sin costuras para evitar rozaduras. Cuidado: lavar a máquina con agua fría, no usar blanqueador, secar a la sombra.</p></div></div>
+        <div class="acc-item"><button class="acc-head" aria-expanded="false">Materiales y tecnología <span class="pm"></span></button>
+          <div class="acc-body"><p>Mezcla técnica de poliéster reciclado y elastano con tratamiento anti-olor y elasticidad en 4 direcciones. Tejido transpirable que regula la temperatura corporal.</p></div></div>
+        <div class="acc-item"><button class="acc-head" aria-expanded="false">Envíos y devoluciones <span class="pm"></span></button>
+          <div class="acc-body"><p>Enviamos a todas las ciudades de Colombia. Bogotá 1-2 días hábiles, resto del país 2-5 días. Devoluciones gratuitas en 30 días si la prenda está sin uso y con etiquetas.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section--tight" style="padding-bottom:clamp(4rem,8vw,6rem)">
+    <div class="section-head"><div><p class="eyebrow">También te puede gustar</p><h2 class="section-title">Completa<br>tu equipo</h2></div></div>
+    <div class="grid-products" id="relatedGrid"></div>
+  </section>
+</div>
+</main>
+
+<footer class="footer"><div class="container">
+  <div class="footer__top">
+    <div class="footer__brand"><img src="assets/logos/thunder-bolt-white.svg" alt="Thunder">
+      <p>Ropa deportiva de alto rendimiento diseñada en Bogotá, Colombia. Energía para cada entrenamiento.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4c1 2 3 3 5 3"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      </div></div>
+    <div class="footer__col"><h4>Tienda</h4><ul>
+      <li><a href="tienda.html?cat=camisetas">Camisetas y tops</a></li><li><a href="tienda.html?cat=leggings">Leggings y shorts</a></li>
+      <li><a href="tienda.html?cat=hoodies">Hoodies y chaquetas</a></li><li><a href="tienda.html?cat=accesorios">Accesorios</a></li></ul></div>
+    <div class="footer__col"><h4>Ayuda</h4><ul>
+      <li><a href="contacto.html">Contacto</a></li><li><a href="contacto.html#envios">Envíos</a></li>
+      <li><a href="contacto.html#cambios">Cambios</a></li><li><a href="contacto.html#tallas">Guía de tallas</a></li></ul></div>
+    <div class="footer__col"><h4>Marca</h4><ul>
+      <li><a href="nosotros.html">Nosotros</a></li><li><a href="#">Términos</a></li><li><a href="#">Privacidad</a></li></ul></div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span class="js-year">2026</span> Thunder S.A.S. · Bogotá, Colombia · NIT 901.555.012-3</span>
+    <div class="footer__pay"><span>VISA</span><span>Mastercard</span><span>PSE</span><span>Nequi</span><span>Contra entrega</span></div>
+  </div>
+</div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Carrito de compras">
+  <div class="drawer__head"><h3>Tu carrito</h3><button class="drawer__close" id="drawerClose" aria-label="Cerrar">✕</button></div>
+  <div class="drawer__items" id="drawerItems"></div>
+  <div class="drawer__foot" id="drawerFoot" hidden>
+    <div class="freebar__label" id="freeLabel"></div>
+    <div class="freebar"><div class="freebar__fill" id="freeFill"></div></div>
+    <div class="drawer__total"><span>Subtotal</span><b id="drawerSubtotal">$0</b></div>
+    <a href="carrito.html" class="btn btn--ghost btn--block"><span>Ver carrito</span></a>
+    <a href="carrito.html#checkout" class="btn btn--solid btn--block"><span>Finalizar compra</span></a>
+  </div>
+</aside>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/producto.js"></script>
+</body>
+</html>

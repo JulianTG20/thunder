@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu carrito | Thunder</title>
+<meta name="description" content="Revisa tu carrito Thunder y finaliza tu compra de ropa deportiva. Pago seguro con tarjeta, PSE, Nequi o contra entrega. Envío a toda Colombia.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Saltar al contenido</a>
+
+<div class="topbar" aria-hidden="true"><div class="ticker">
+  <span class="ticker__item">Envío gratis desde $150.000</span><span class="ticker__item">Cambios sin costo en 30 días</span>
+  <span class="ticker__item">Paga con PSE · Nequi · Tarjeta</span><span class="ticker__item">Diseñado en Bogotá</span>
+  <span class="ticker__item">Envío gratis desde $150.000</span><span class="ticker__item">Cambios sin costo en 30 días</span>
+  <span class="ticker__item">Paga con PSE · Nequi · Tarjeta</span><span class="ticker__item">Diseñado en Bogotá</span>
+</div></div>
+
+<header class="header"><div class="container nav">
+  <a href="index.html" class="brand" aria-label="Thunder inicio"><img src="assets/logos/thunder-bolt-white.svg" alt="Logo Thunder"> THUNDER</a>
+  <nav class="nav__links" aria-label="Principal">
+    <a href="tienda.html">Tienda</a><a href="tienda.html?cat=camisetas">Camisetas</a><a href="tienda.html?cat=leggings">Leggings</a>
+    <a href="tienda.html?cat=hoodies">Hoodies</a><a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a>
+  </nav>
+  <div class="nav__actions">
+    <a href="tienda.html" class="icon-btn" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></a>
+    <button class="icon-btn js-cart-open" aria-label="Abrir carrito"><svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg><span class="cart-count">0</span></button>
+    <button class="burger" aria-label="Menú" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</div></header>
+
+<nav class="mobile-nav" id="mobileNav" aria-label="Menú móvil">
+  <a href="tienda.html">Tienda</a><a href="tienda.html?cat=camisetas">Camisetas</a><a href="tienda.html?cat=leggings">Leggings</a>
+  <a href="tienda.html?cat=hoodies">Hoodies</a><a href="tienda.html?cat=accesorios">Accesorios</a>
+  <a href="nosotros.html">Nosotros</a><a href="contacto.html">Contacto</a>
+  <div class="mn-meta">hola@thunder.com.co · Bogotá, Colombia</div>
+</nav>
+
+<main id="main">
+<div class="container">
+  <nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span>/</span><span style="color:var(--paper)">Carrito</span></nav>
+  <h1 class="section-title" style="margin-bottom:2rem">Tu carrito</h1>
+
+  <!-- Vacío -->
+  <div id="cartEmpty" class="empty-state" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="#FF5A3C" stroke-width="1.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+    <h2 style="font-family:var(--display);text-transform:uppercase;font-size:1.8rem;margin-bottom:.4rem">Tu carrito está vacío</h2>
+    <p style="color:var(--muted);margin-bottom:1.4rem">Aún no has agregado nada. Carga energía a tu entrenamiento.</p>
+    <a href="tienda.html" class="btn btn--solid"><span>Explorar la tienda</span></a>
+  </div>
+
+  <!-- Con items -->
+  <div id="cartGrid" class="cart-page" hidden>
+    <div>
+      <table class="cart-table">
+        <thead><tr><th>Producto</th><th>Precio</th><th>Cantidad</th><th style="text-align:right">Total</th></tr></thead>
+        <tbody id="cartBody"></tbody>
+      </table>
+      <a href="tienda.html" class="link-underline" style="display:inline-block;margin-top:1.6rem">← Seguir comprando</a>
+    </div>
+
+    <aside class="summary" id="checkout">
+      <h3>Resumen</h3>
+      <div class="summary__line"><span>Subtotal</span><span id="sumSubtotal">$0</span></div>
+      <div class="summary__line"><span>Envío</span><span id="sumShip">Gratis</span></div>
+      <div class="coupon">
+        <input type="text" placeholder="Código de descuento" aria-label="Cupón">
+        <button class="btn btn--ghost" type="button" onclick="window.THUNDER.toast('Cupón aplicado','Descuento de bienvenida ⚡')"><span>Aplicar</span></button>
+      </div>
+      <div class="summary__total"><span>Total</span><b id="sumTotal">$0</b></div>
+
+      <form data-demo="¡Pedido confirmado!" style="margin-top:1.4rem">
+        <div class="field"><label for="ck-name">Nombre completo</label><input id="ck-name" required placeholder="Tu nombre"></div>
+        <div class="field"><label for="ck-mail">Correo</label><input id="ck-mail" type="email" required placeholder="tu@correo.com"></div>
+        <div class="field"><label for="ck-city">Ciudad</label><input id="ck-city" required placeholder="Bogotá" value="Bogotá"></div>
+        <div class="field"><label for="ck-addr">Dirección de entrega</label><input id="ck-addr" required placeholder="Cra 00 # 00-00"></div>
+        <div class="field"><label for="ck-pay">Método de pago</label>
+          <select id="ck-pay"><option>Tarjeta de crédito/débito</option><option>PSE</option><option>Nequi</option><option>Contra entrega</option></select></div>
+        <button class="btn btn--solid btn--block" type="submit"><span>Pagar ahora</span></button>
+        <p class="form-note" style="margin-top:.8rem;text-align:center">🔒 Pago 100% seguro · Demo de la tienda</p>
+      </form>
+      <p class="form-ok" hidden style="color:var(--paper);text-align:center;margin-top:1rem;font-weight:600">⚡ ¡Gracias por tu compra!</p>
+    </aside>
+  </div>
+</div>
+
+<section class="section--tight" style="padding-block:clamp(4rem,8vw,6rem)">
+  <div class="container">
+    <div class="values">
+      <div class="value"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><h4>Envío 24h</h4><p>Despachamos tu pedido al siguiente día hábil.</p></div>
+      <div class="value"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/></svg><h4>30 días</h4><p>Cambios y devoluciones sin costo.</p></div>
+      <div class="value"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><h4>Pago seguro</h4><p>Tarjeta, PSE, Nequi o contra entrega.</p></div>
+      <div class="value"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg><h4>Soporte real</h4><p>Escríbenos por WhatsApp o correo.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer"><div class="container">
+  <div class="footer__top">
+    <div class="footer__brand"><img src="assets/logos/thunder-bolt-white.svg" alt="Thunder">
+      <p>Ropa deportiva de alto rendimiento diseñada en Bogotá, Colombia. Energía para cada entrenamiento.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M9 12a4 4 0 1 0 4 4V4c1 2 3 3 5 3"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+      </div></div>
+    <div class="footer__col"><h4>Tienda</h4><ul>
+      <li><a href="tienda.html?cat=camisetas">Camisetas y tops</a></li><li><a href="tienda.html?cat=leggings">Leggings y shorts</a></li>
+      <li><a href="tienda.html?cat=hoodies">Hoodies y chaquetas</a></li><li><a href="tienda.html?cat=accesorios">Accesorios</a></li></ul></div>
+    <div class="footer__col"><h4>Ayuda</h4><ul>
+      <li><a href="contacto.html">Contacto</a></li><li><a href="contacto.html#envios">Envíos</a></li>
+      <li><a href="contacto.html#cambios">Cambios</a></li><li><a href="contacto.html#tallas">Guía de tallas</a></li></ul></div>
+    <div class="footer__col"><h4>Marca</h4><ul>
+      <li><a href="nosotros.html">Nosotros</a></li><li><a href="#">Términos</a></li><li><a href="#">Privacidad</a></li></ul></div>
+  </div>
+  <div class="footer__bottom">
+    <span>© <span class="js-year">2026</span> Thunder S.A.S. · Bogotá, Colombia · NIT 901.555.012-3</span>
+    <div class="footer__pay"><span>VISA</span><span>Mastercard</span><span>PSE</span><span>Nequi</span><span>Contra entrega</span></div>
+  </div>
+</div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Carrito de compras">
+  <div class="drawer__head"><h3>Tu carrito</h3><button class="drawer__close" id="drawerClose" aria-label="Cerrar">✕</button></div>
+  <div class="drawer__items" id="drawerItems"></div>
+  <div class="drawer__foot" id="drawerFoot" hidden>
+    <div class="freebar__label" id="freeLabel"></div>
+    <div class="freebar"><div class="freebar__fill" id="freeFill"></div></div>
+    <div class="drawer__total"><span>Subtotal</span><b id="drawerSubtotal">$0</b></div>
+    <a href="carrito.html" class="btn btn--ghost btn--block"><span>Ver carrito</span></a>
+    <a href="carrito.html#checkout" class="btn btn--solid btn--block"><span>Finalizar compra</span></a>
+  </div>
+</aside>
+
+<script src="js/products.js"></script>
+<script src="js/app.js"></script>
+<script src="js/effects.js"></script>
+</body>
+</html>

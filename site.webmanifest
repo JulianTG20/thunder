@@ -1,0 +1,14 @@
+{
+  "name": "Thunder · Ropa deportiva",
+  "short_name": "Thunder",
+  "description": "Ropa de gimnasio de alto rendimiento diseñada en Bogotá, Colombia.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#0B0B0B",
+  "theme_color": "#0B0B0B",
+  "lang": "es-CO",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "assets/logos/thunder-mark.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
